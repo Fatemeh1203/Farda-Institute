@@ -112,6 +112,37 @@ function mergePending(){
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
   return n;
 }
+/* لینک‌های اضافه (گزارش و داشبورد) در extra.json رمزگذاری شده‌اند؛ کلیدشان از لینک‌های خصوصی داخل همین قفل ساخته می‌شود،
+   پس فقط بعد از باز شدن قفل با رمز مدیر خوانده می‌شوند و هیچ مسیر خصوصی در مخزن نیست. */
+function mergeExtra(d){
+  var segs={};
+  (d.open||[]).concat(d.secret||[]).forEach(function(s){(s.items||[]).concat(s.tiles||[]).forEach(function(it){var m=String(it.u||'').match(/\/([a-z0-9-]+-[a-z0-9]{8,12})\/?(?:[?#].*)?$/);if(m)segs[m[1]]=1;});});
+  var cands=Object.keys(segs);
+  if(!cands.length)return Promise.resolve(0);
+  return fetch('extra.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(x){
+    var salt=unb64(x.salt);
+    function tryKey(i){
+      if(i>=cands.length)return Promise.resolve(null);
+      return keyFrom(cands[i],salt,'decrypt').then(function(k){
+        return x.boxes.reduce(function(p,b){return p.then(function(found){return found||crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(b.iv)},k,unb64(b.ct)).then(function(pt){return JSON.parse(dec.decode(pt));},function(){return null;});});},Promise.resolve(null));
+      }).then(function(found){return found||tryKey(i+1);});
+    }
+    return tryKey(0);
+  }).then(function(extra){
+    if(!extra||!extra.secret)return 0;
+    var have={},n=0;
+    (d.open||[]).concat(d.secret||[]).forEach(function(s){(s.items||[]).concat(s.tiles||[]).forEach(function(it){have[it.u]=true;});});
+    d.secret=d.secret||[];
+    extra.secret.slice().reverse().forEach(function(sec){
+      var items=(sec.items||[]).filter(function(it){return it&&it.u&&!have[it.u];});
+      if(!items.length)return;
+      var ex=null; d.secret.forEach(function(s){if(s.h===sec.h)ex=s;});
+      if(ex){ex.items=(ex.items||[]).concat(items);}else{d.secret.unshift({h:sec.h,items:items});}
+      n+=items.length;
+    });
+    return n;
+  }).catch(function(){return 0;});
+}
 function b64(buf){var b=new Uint8Array(buf),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s);}
 function keyFrom(pw,salt,use){return crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']).then(function(km){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,[use]);});}
 function openVault(pw,v){return keyFrom(pw,unb64(v.salt),'decrypt').then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(v.iv)},k,unb64(v.ct));}).then(function(p){return JSON.parse(dec.decode(p));});}
@@ -252,7 +283,7 @@ function renderGate(err){
   function submit(){
     var v=pw.value; if(!v)return;
     gmsg.className='msg'; gmsg.textContent='در حال باز کردن…'; go.disabled=true;
-    openVault(v,VAULT).then(function(data){ SESSION=v; renderSections(migrate(data)); },function(){ go.disabled=false; gmsg.className='msg bad'; gmsg.textContent='رمز درست نیست.'; });
+    openVault(v,VAULT).then(function(data){ SESSION=v; var d=migrate(data); return mergeExtra(d).then(function(){ renderSections(d); }); },function(){ go.disabled=false; gmsg.className='msg bad'; gmsg.textContent='رمز درست نیست.'; });
   }
   go.addEventListener('click',submit);
   pw.addEventListener('keydown',function(e){if(e.key==='Enter')submit();});
@@ -347,7 +378,8 @@ function wireAdd(){
 function renderSections(data){
   CURRENT=data;
   var added=mergePending();
-  root.innerHTML=mast()+'<div class="wrap">'+(added?'<div class="note" id="newlinks" style="margin-top:22px">'+added+' لینک تازه به بخش‌ها اضافه شد. برای ماندگاری، پایین صفحه <b>«مهر کن با همین رمز فعلی»</b> را بزنید، متن را کپی کنید و جای محتوای فایل در گیت‌هاب بگذارید. <a href="#rekeybox">رفتن به پایین ↓</a></div>':'')+'<div id="links"></div>'+addHtml()+editHtml()+rekeyHtml()
+  var hasRep=(CURRENT.secret||[]).concat(CURRENT.open||[]).some(function(s){return s.h==='گزارش و داشبورد';});
+  root.innerHTML=mast()+'<div class="wrap">'+(added?'<div class="note" id="newlinks" style="margin-top:22px">'+added+' لینک تازه به بخش‌ها اضافه شد. برای ماندگاری، پایین صفحه <b>«مهر کن با همین رمز فعلی»</b> را بزنید، متن را کپی کنید و جای محتوای فایل در گیت‌هاب بگذارید. <a href="#rekeybox">رفتن به پایین ↓</a></div>':'')+(hasRep?'':'<div class="note" id="norep" style="margin-top:22px">لینک‌های گزارش و داشبورد این‌بار بار نشدند. صفحه را یک بار تازه کنید؛ اگر باز نبودند، به Claude خبر بدهید.</div>')+'<div id="links"></div>'+addHtml()+editHtml()+rekeyHtml()
     +'<footer>آموزشگاه علمی فر دا — منطقهٔ زمانی تهران، همه مبالغ به تومان · این صفحه قفل است و فقط با رمز شما باز می‌شود</footer></div>';
   paintLinks(data);
   wireAdd();
