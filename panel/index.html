@@ -95,6 +95,11 @@ function unb64(str){var s=atob(str),b=new Uint8Array(s.length);for(var i=0;i<s.l
 /* لینک‌های تازه از بخش # نشانی (#add=...). بخش # هرگز به سرور فرستاده نمی‌شود و در مخزن هم نیست. */
 var PENDING=null;
 (function(){try{var m=location.hash.match(/^#add=([A-Za-z0-9_-]+)$/);if(!m)return;var s=m[1].replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var o=JSON.parse(dec.decode(unb64(s)));if(o&&o.h&&o.items&&o.items.length)PENDING=o;}catch(e){PENDING=null;}})();
+/* شکل کوتاه: #r=نام۱.نام۲.نام۳ — فقط نام فرم‌ها در نشانی است، نه در این فایل */
+(function(){try{if(PENDING)return;var m=location.hash.match(/^#r=([a-z0-9-]+(?:\.[a-z0-9-]+){0,5})$/);if(!m)return;
+  var T=[['گزارش بازهٔ دلخواه','بازه را انتخاب کنید؛ گزارش با نمودار باز می‌شود و ایمیل هم می‌آید'],['داشبورد زنده','وضعیت همین لحظهٔ آموزشگاه'],['صفحهٔ همهٔ لینک‌های مدیر روی سرور','نسخهٔ پشتیبان همین پنل روی n8n']];
+  PENDING={h:'گزارش و داشبورد',items:m[1].split('.').map(function(x,i){var t=T[i]||['لینک '+(i+1),''];return {t:t[0],d:t[1],u:'https://n8n.aifardainstitute.ir/form/'+x};})};
+}catch(e){PENDING=null;}})();
 function mergePending(){
   if(!PENDING)return 0;
   var all=(CURRENT.open||[]).concat(CURRENT.secret||[]), have={}, sec=null;
@@ -240,6 +245,7 @@ function wireRekey(data){
 function renderGate(err){
   root.innerHTML=mast()+'<div class="wrap"><div class="gate"><div class="lock">🔒</div><h2>قفل است</h2>'
     +'<p>لینک‌های مدیریتی با رمز شما رمزگذاری شده‌اند و بدون رمز اصلاً قابل بازیابی نیستند.</p>'
+    +(PENDING?'<div class="note" id="pendingnote" style="margin:14px 0">'+PENDING.items.length+' لینک تازه برای بخش «'+PENDING.h+'» آماده است. رمز را بزنید تا اضافه شوند.</div>':'')
     +'<div class="field"><input id="pw" type="password" placeholder="رمز ورود" autocomplete="current-password"><button class="btn" id="go">باز کن</button></div>'
     +'<div class="msg'+(err?' bad':'')+'" id="gmsg">'+(err||'')+'</div></div></div>';
   var pw=document.getElementById('pw'), go=document.getElementById('go'), gmsg=document.getElementById('gmsg');
