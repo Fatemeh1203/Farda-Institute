@@ -9,70 +9,124 @@
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
 :root{
-  --bg:#0E1019; --card:#171A2B; --card2:#1F2337; --ink:#E8EAF3; --ink2:#9AA0B8; --ink3:#6E7490;
-  --line:#282D44; --line2:#1E2235; --accent:#93A0E8; --accentSoft:#1B2143; --brass:#DCA954;
-  --ok:#5BC28D; --stop:#E08074;
+  --sky-1:#bcd8fb; --sky-2:#d6e8fd; --sky-3:#eaf3fe; --sky-4:#f6faff;
+  --card:#ffffff; --card2:#f4f8ff; --field:#f6faff;
+  --ink:#243a63; --ink-strong:#1a2d52; --ink2:#54709e; --ink3:#7f95bd;
+  --line:#dbe7f8; --line2:#e8f0fb; --accent:#3d6fd6; --accent2:#4d7fe6; --accentSoft:#e8f0ff;
+  --brass:#a86f12; --brassSoft:#fff4dc; --ok:#1f9d63; --stop:#d64561;
+  --shadow:0 30px 60px -32px rgba(60,100,180,.55);
+  --shadow-sm:0 14px 30px -20px rgba(60,100,180,.6);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Vazirmatn',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;direction:rtl;line-height:1.85}
+html,body{margin:0}
+body{font-family:'Vazirmatn',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;direction:rtl;line-height:1.85;color:var(--ink);
+  background:linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 22%,var(--sky-3) 50%,var(--sky-4) 100%);background-attachment:fixed;min-height:100vh}
 a{color:var(--accent);text-decoration:none}
-a:hover{color:#b7c0f2}
-.top{background:linear-gradient(180deg,#151830,#10121e);border-bottom:1px solid var(--line);padding:34px 0 26px}
-.wrap{max-width:820px;margin:0 auto;padding:0 20px}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
-.top h1{margin:6px 0 6px;font-size:clamp(22px,4.6vw,30px);font-weight:800}
-.lede{color:var(--ink2);font-size:14px;margin:0;max-width:60ch}
-.hint-bar{margin-top:14px;display:inline-block;font-size:12px;color:var(--ink3);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px}
-section{margin:26px 0}
-.shead{display:flex;align-items:center;gap:12px;margin:0 0 14px}
-.shead h2{margin:0;font-size:18px;font-weight:800}
-.freq{font-size:11.5px;font-weight:700;color:var(--brass);background:#2a2210;border:1px solid #4a3c18;border-radius:999px;padding:3px 11px;white-space:nowrap}
-.srule{flex:1;height:1px;background:var(--line)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.tile{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.tile:hover{border-color:var(--accent)}
-.tile .t{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:5px}
-.tile .d{font-size:13px;color:var(--ink2);line-height:1.75;margin-bottom:10px}
-.rows{display:flex;flex-direction:column;gap:12px}
-.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.row .t{font-size:15.5px;font-weight:800;margin-bottom:4px}
-.row .d{font-size:13px;color:var(--ink2);line-height:1.75;margin-bottom:9px}
-.u{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;direction:ltr;unicode-bidi:embed;color:var(--accent);background:var(--card2);border:1px solid var(--line2);border-radius:7px;padding:3px 9px;word-break:break-all}
-.copy{font:inherit;font-size:12px;font-weight:700;color:var(--accent);background:var(--accentSoft);border:1px solid var(--line);border-radius:7px;padding:4px 12px;cursor:pointer}
-.copy[data-done="1"]{color:var(--ok)}
-pre{background:#0b0d16;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;margin:12px 0 0}
-code{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12.5px;color:#cfe0ff;white-space:pre;direction:ltr;display:block}
-.note{background:#2a2210;border:1px solid #4a3c18;border-radius:12px;padding:12px 16px;font-size:13px;color:#f0e2bf;margin-top:12px}
-.gate{max-width:440px;margin:40px auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 26px;text-align:center}
-.gate .lock{font-size:34px}
-.gate h2{margin:8px 0 6px;font-size:20px}
+a:hover{color:#2a54ad}
+::selection{background:#cfe0ff}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+/* ---- سربرگ ---- */
+.top{padding:26px 0 8px}
+.mast{display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border-radius:26px;padding:18px 22px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9)}
+.logo{flex:none;width:64px;height:64px;border-radius:50%;background:#fff url('../assets/farda-logo.png') center/86% no-repeat;box-shadow:0 14px 26px -14px rgba(60,100,180,.7),inset 0 -6px 14px rgba(150,185,240,.25)}
+.mt{flex:1;min-width:0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+.mast h1{margin:0;font-size:clamp(20px,4vw,26px);font-weight:800;color:var(--ink-strong);line-height:1.5}
+.lede{color:var(--ink2);font-size:13px;margin:2px 0 0}
+.mact{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;white-space:nowrap}
+.chip.btnlike{cursor:pointer;color:var(--accent);background:var(--accentSoft);font:inherit;font-size:12.5px;font-weight:700}
+.chip.btnlike:hover{border-color:var(--accent)}
+/* ---- نوار جستجو ---- */
+.toolbar{display:flex;gap:12px;align-items:center;margin:18px 0 6px;flex-wrap:wrap}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 44px 11px 14px;box-shadow:var(--shadow-sm);outline:none}
+.search input:focus{border-color:var(--accent2)}
+.search span{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.6;pointer-events:none}
+.stats{font-size:12.5px;color:var(--ink2)}
+/* ---- بخش‌ها ---- */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:16px}
+.grid>*,.tools>*{min-width:0}
+section{margin:0}
+.cat{background:linear-gradient(180deg,#fff,var(--card2));border-radius:24px;padding:20px 20px 18px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9)}
+.shead{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+.ico{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:linear-gradient(160deg,#79b0ff,#4d7fe6);box-shadow:0 12px 22px -12px rgba(70,120,220,.8),inset 0 2px 4px rgba(255,255,255,.45)}
+.ico.c-daily{background:linear-gradient(160deg,#6fd3b0,#22a57a)}
+.ico.c-pay{background:linear-gradient(160deg,#ffc977,#e3962a)}
+.ico.c-fin{background:linear-gradient(160deg,#b9a3ff,#7c5ce0)}
+.ico.c-set{background:linear-gradient(160deg,#a9bcd8,#6f86ad)}
+.ico.c-files{background:linear-gradient(160deg,#8fd3f4,#3a9bd6)}
+.ico.c-other{background:linear-gradient(160deg,#f5a3b5,#d96283)}
+.shead h2{margin:0;font-size:17.5px;font-weight:800;color:var(--ink-strong)}
+.cnt{font-size:11.5px;font-weight:700;color:var(--ink2);background:var(--accentSoft);border-radius:999px;padding:2px 10px}
+.freq{font-size:11.5px;font-weight:700;color:var(--brass);background:var(--brassSoft);border:1px solid #f1d9a4;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.srule{flex:1}
+.sdesc{margin:0 0 12px;padding-inline-start:54px;font-size:13px;color:var(--ink2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:10px}
+.tile{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 16px 13px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);border-color:#b9cff2}
+.tile .t{font-size:15.5px;font-weight:800;color:var(--ink-strong);margin-bottom:3px;padding-inline-end:46px}
+.tile .d{font-size:12.5px;color:var(--ink2);line-height:1.75;flex:1}
+.tile .go{margin-top:10px;font-size:13px;font-weight:800;color:var(--accent)}
+.tile .copy{position:absolute;top:12px;inset-inline-end:12px}
+.rows{display:flex;flex-direction:column;margin-top:8px}
+.row{display:flex;align-items:center;gap:14px;padding:12px 4px;border-top:1px solid var(--line2)}
+.row:first-child{border-top:0}
+.row .rb{flex:1;min-width:0}
+.row .t{font-size:15px;font-weight:800;color:var(--ink-strong)}
+.row .d{font-size:12.5px;color:var(--ink2);line-height:1.7}
+.row .p{font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:11px;color:var(--ink3);direction:ltr;text-align:right;unicode-bidi:plaintext;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:flex;gap:6px;flex:none}
+.open{font-size:13px;font-weight:800;color:#fff;background:linear-gradient(180deg,#5b8def,#3d6fd6);border-radius:10px;padding:7px 14px;white-space:nowrap;box-shadow:0 10px 18px -12px rgba(61,111,214,.9)}
+.open:hover{color:#fff;filter:brightness(1.06)}
+.copy{font:inherit;font-size:12px;font-weight:700;color:var(--accent);background:var(--accentSoft);border:1px solid var(--line);border-radius:10px;padding:6px 11px;cursor:pointer}
+.copy[data-done="1"]{color:var(--ok);border-color:#bfe8d3;background:#eafaf2}
+.mono{font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12px;direction:ltr;unicode-bidi:embed;color:var(--accent);background:var(--accentSoft);border:1px solid var(--line);border-radius:7px;padding:2px 8px;word-break:break-all}
+pre{background:#f3f7fe;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto;margin:12px 0 0}
+code{font-family:ui-monospace,'IBM Plex Mono',monospace;font-size:12.5px;color:#1f3d7a;white-space:pre;direction:ltr;display:block}
+.note{background:var(--brassSoft);border:1px solid #f1d9a4;border-radius:14px;padding:11px 15px;font-size:13px;color:#6b4c12;margin-top:12px}
+.note.info{background:#eef5ff;border-color:#cfe0f7;color:#2f4d82}
+.hidden{display:none!important}
+.empty{text-align:center;color:var(--ink2);font-size:14px;padding:26px 0}
+/* ---- ورود ---- */
+.gate{max-width:430px;margin:34px auto;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-radius:28px;padding:30px 26px;text-align:center;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.95)}
+.gate .lock{width:68px;height:68px;margin:0 auto 6px;border-radius:22px;display:grid;place-items:center;font-size:30px;background:linear-gradient(160deg,#79b0ff,#4d7fe6);box-shadow:0 16px 26px -12px rgba(70,120,220,.8)}
+.gate h2{margin:10px 0 6px;font-size:20px;color:var(--ink-strong)}
 .gate p{color:var(--ink2);font-size:13.5px;margin:0 0 4px}
 .gate .field{display:flex;gap:10px;margin-top:18px}
-.gate input{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:15px;padding:11px 13px;text-align:center}
-.gate .btn{background:var(--accent);color:#10131f;border:0;border-radius:10px;font:inherit;font-size:15px;font-weight:800;padding:11px 20px;cursor:pointer}
-.gate .btn:disabled{opacity:.5}
+.gate input{flex:1;min-width:0;background:var(--field);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;font-size:15px;padding:11px 13px;text-align:center;outline:none}
+.gate input:focus{border-color:var(--accent2)}
+.btn{background:linear-gradient(180deg,#5b8def,#3d6fd6);color:#fff;border:0;border-radius:12px;font:inherit;font-size:14.5px;font-weight:800;padding:10px 20px;cursor:pointer;box-shadow:0 12px 22px -14px rgba(61,111,214,.95)}
+.btn:disabled{opacity:.5;cursor:progress}
 .msg{margin-top:12px;font-size:13.5px;min-height:20px}
 .msg.bad{color:var(--stop)}.msg.good{color:var(--ok)}
-.rekey{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.rekey h3{margin:0 0 4px;font-size:16px;font-weight:800}
-.rekey p.k{color:var(--ink2);font-size:13px;margin:0 0 14px}
+/* ---- ابزارهای پنل ---- */
+.tools-h{display:flex;align-items:center;gap:12px;margin:34px 0 12px;color:var(--ink2);font-size:13px;font-weight:800;letter-spacing:.04em}
+.tools-h::before,.tools-h::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(120,160,225,0),rgba(120,160,225,.55),rgba(120,160,225,0))}
+.tools{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.rekey{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:6px}
+.cat .rekey{background:transparent;border:0;padding:6px 0 0;margin:0}
+.rekey h3{margin:0 0 4px;font-size:15.5px;font-weight:800;color:var(--ink-strong)}
+.rekey p.k{color:var(--ink2);font-size:13px;margin:0 0 12px}
 .rekey p.k .mono{white-space:nowrap;word-break:normal}
-.rekey label{display:block;font-size:12.5px;color:var(--ink2);margin:10px 0 5px}
-.rekey input,.rekey select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:9px;color:var(--ink);font:inherit;font-size:15px;padding:10px 12px;direction:ltr;text-align:left}
+.rekey label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin:10px 0 5px}
+.rekey input,.rekey select{width:100%;background:var(--field);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-size:15px;padding:10px 12px;direction:ltr;text-align:left;outline:none}
+.rekey input:focus,.rekey select:focus{border-color:var(--accent2)}
 .rekey select,#a1,#a2,#a5{direction:rtl;text-align:right}
 #a5{margin-top:8px}
-.rekey .btn{background:var(--accent);color:#10131f;border:0;border-radius:9px;font:inherit;font-size:14px;font-weight:800;padding:10px 18px;margin-top:14px;cursor:pointer}
-.rekey .btn:disabled{opacity:.45;cursor:progress}
+.rekey .btn{margin-top:14px}
 .meter{margin-top:9px;font-size:12.5px;line-height:1.7}
-.mtrack{display:block;height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:6px}
+.mtrack{display:block;height:6px;background:var(--line2);border-radius:99px;overflow:hidden;margin-bottom:6px}
 .mfill{display:block;height:100%;width:0%;border-radius:99px;transition:width .2s,background .2s}
 .mverdict{font-weight:800}
 .steps{margin:14px 0 0;padding-inline-start:20px;color:var(--ink2);font-size:13px}
 .steps li{margin-bottom:6px}
-.steps b{color:var(--ink)}
-.ghost{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);background:var(--accentSoft);border:1px solid var(--line);border-radius:9px;padding:9px 16px;margin-top:10px}
+.steps b{color:var(--ink-strong)}
+.ghost{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);background:var(--accentSoft);border:1px solid var(--line);border-radius:10px;padding:8px 15px;margin-top:10px}
 footer{text-align:center;color:var(--ink3);font-size:12px;padding:30px 0 40px}
+@media (min-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cat.wide{grid-column:1 / -1}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .full{grid-column:1 / -1}}
+.mast .chip{direction:rtl}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:13px 13px 11px}.tile .t{font-size:14.5px}.mast{flex-wrap:wrap;padding:16px}.mact{width:100%;justify-content:flex-start}.row{flex-wrap:wrap}.acts{width:100%}.acts .open{flex:1;text-align:center}.sdesc{padding-inline-start:0}}
 </style>
 </head>
 <body>
@@ -97,7 +151,7 @@ var PENDING=null;
 (function(){try{var m=location.hash.match(/^#add=([A-Za-z0-9_-]+)$/);if(!m)return;var s=m[1].replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var o=JSON.parse(dec.decode(unb64(s)));if(o&&o.h&&o.items&&o.items.length)PENDING=o;}catch(e){PENDING=null;}})();
 /* شکل کوتاه: #r=نام۱.نام۲.نام۳ — فقط نام فرم‌ها در نشانی است، نه در این فایل */
 (function(){try{if(PENDING)return;var m=location.hash.match(/^#r=([a-z0-9-]+(?:\.[a-z0-9-]+){0,5})$/);if(!m)return;
-  var T=[['گزارش بازهٔ دلخواه','بازه را انتخاب کنید؛ گزارش با نمودار باز می‌شود و ایمیل هم می‌آید'],['داشبورد زنده','وضعیت همین لحظهٔ آموزشگاه'],['صفحهٔ همهٔ لینک‌های مدیر روی سرور','نسخهٔ پشتیبان همین پنل روی n8n']];
+  var T=[['گزارش بازهٔ دلخواه','بازه را انتخاب کنید؛ گزارش با نمودار باز می‌شود و ایمیل هم می‌آید'],['داشبورد زنده','وضعیت همین لحظهٔ آموزشگاه']];
   PENDING={h:'گزارش و داشبورد',items:m[1].split('.').map(function(x,i){var t=T[i]||['لینک '+(i+1),''];return {t:t[0],d:t[1],u:'https://n8n.aifardainstitute.ir/form/'+x};})};
 }catch(e){PENDING=null;}})();
 function mergePending(){
@@ -187,24 +241,100 @@ function strength(pw){
 }
 
 var root=document.getElementById('app');
+var UNLOCKED=false;
+function todayFa(){try{var o={};new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Tehran'}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value;});return [o.weekday,o.day,o.month,o.year].filter(Boolean).join(' ');}catch(e){return '';}}
 function mast(){
-  return '<div class="top"><div class="wrap">'
-    +'<div class="eyebrow">پنل عملیات — خصوصی</div>'
-    +'<h1>آموزشگاه علمی فر دا</h1>'
-    +'<p class="lede">هر کاری که در حسابداری آموزشگاه انجام می‌دهید از یکی از این لینک‌ها شروع می‌شود. این صفحه با رمز شما محافظت می‌شود؛ بدون رمز چیزی دیده نمی‌شود.</p>'
-    +'<div class="hint-bar">این صفحه را روی گوشی بوکمارک کنید — فقط با رمز شما باز می‌شود</div>'
-    +'</div></div>';
+  return '<div class="top"><div class="wrap"><div class="mast">'
+    +'<div class="logo" role="img" aria-label="نشان آموزشگاه"></div>'
+    +'<div class="mt"><div class="eyebrow">پنل مدیریت · خصوصی</div><h1>آموزشگاه علمی فر دا</h1>'
+    +'<p class="lede">همه‌ی فرم‌ها، گزارش‌ها و ابزارهای مدیریت آموزشگاه در یک جا. بدون رمز چیزی دیده نمی‌شود.</p></div>'
+    +'<div class="mact"><span class="chip">📅 '+esc(todayFa())+'</span>'
+    +(UNLOCKED?'<button class="chip btnlike" id="lockbtn" type="button">🔒 قفل کن</button>':'')+'</div>'
+    +'</div></div></div>';
 }
+/* ---- مرتب‌سازی: هر لینک یک بار، در بخش درست ---- */
+var CATS=[
+  {k:'rep',h:'گزارش و داشبورد',icon:'📊',d:'گزارش کامل یک بازه و نمای زنده‌ی همین لحظه',tiles:true,m:[/\/form\/dashboard-farda(?:[\/?#]|$)/,/\/form\/gozaresh-farda(?:[\/?#]|$)/]},
+  {k:'daily',h:'ثبت روزانه',icon:'📝',d:'فرم‌هایی که خودتان و همکاران هر روز پر می‌کنید',tiles:true,m:[/\/form\/sabt-farda(?:[\/?#]|$)/,/\/form\/daramad-farda(?:[\/?#]|$)/,/\/form\/hazine-farda(?:[\/?#]|$)/,/\/form\/farda(?:[\/?#]|$)/,/\/webhook\/barnameh-farda(?:[\/?#]|$)/]},
+  {k:'pay',h:'حقوق مدرسین',icon:'💰',d:'بستن حقوق ماه و ثبت واریز',m:[/\/form\/hoghoogh-bastan-/,/\/form\/hoghoogh-variz-/,/\/form\/hoghoogh-/]},
+  {k:'fin',h:'سرمایه و ورود اطلاعات',icon:'🏦',d:'آورده‌ی سرمایه و ورود یکجای اطلاعات از اکسل',m:[/\/form\/sarmaye-/,/\/form\/excel-/]},
+  {k:'set',h:'تنظیمات',icon:'⚙️',d:'تنظیم ربات تلگرام و موارد کلی',m:[/\/form\/tg-set-/]},
+  {k:'files',h:'فایل‌ها و ابزارها',icon:'🗂️',d:'شیت حسابداری، سرور n8n و مخزن',m:[/docs\.google\.com\/spreadsheets/,/docs\.google\.com/,/drive\.google\.com/,/n8n\.aifardainstitute\.ir\/(?:home|workflow|projects|signin)/,/n8n\.aifardainstitute\.ir$/,/github\.com/]}
+];
+var DROP=[/\/form\/panel-farda(?:[\/?#]|$)/];
+var ORG={dup:0,drop:0};
+function normU(u){return String(u||'').trim().replace(/^http:\/\//i,'https://').replace(/^https:\/\/www\./i,'https://').replace(/\/+(?=$|[?#])/,'').toLowerCase();}
+function catOf(n){for(var i=0;i<CATS.length;i++){for(var j=0;j<CATS[i].m.length;j++){if(CATS[i].m[j].test(n))return {k:CATS[i].k,o:j};}}return null;}
+function attachX(t,s){
+  if(s.note&&String(t.note||'').indexOf(s.note)<0)t.note=(t.note?t.note+'<br>':'')+s.note;
+  if(s.code&&String(t.code||'').indexOf(s.code)<0)t.code=(t.code?t.code+'\n\n':'')+s.code;
+  if(s.freq&&!t.freq)t.freq=s.freq;
+}
+function organize(d){
+  var src=(d.open||[]).concat(d.secret||[]), seen={}, B={}, others=[];
+  ORG={dup:0,drop:0};
+  CATS.forEach(function(c){B[c.k]={h:c.h,icon:c.icon,sd:c.d,cat:c.k,items:[]};});
+  src.forEach(function(s){
+    if(!s)return;
+    var list=(s.tiles||[]).concat(s.items||[]), dest={}, keep=[];
+    list.forEach(function(it){
+      if(!it||!it.u)return;
+      var n=normU(it.u);
+      if(DROP.some(function(r){return r.test(n);})){ORG.drop++;return;}
+      if(seen[n]){ORG.dup++;if(!seen[n].d&&it.d)seen[n].d=it.d;return;}
+      var item={t:String(it.t||it.u).trim(),d:String(it.d||'').trim(),u:String(it.u).trim()};
+      seen[n]=item;
+      var c=catOf(n);
+      if(c){item._o=c.o;B[c.k].items.push(item);dest[c.k]=(dest[c.k]||0)+1;}else keep.push(item);
+    });
+    if(keep.length){
+      var same=null;CATS.forEach(function(c){if(c.h===s.h)same=B[c.k];});
+      if(!same&&/فایل|ابزار|منابع|شیت|سایت/.test(String(s.h||'')))same=B.files;
+      if(same){same.items=same.items.concat(keep.map(function(x){x._o=99;return x;}));attachX(same,s);return;}
+      var o=null;others.forEach(function(x){if(x.h===s.h)o=x;});
+      if(!o){o={h:s.h||'لینک‌های دیگر',icon:'🔗',cat:'other',items:[]};others.push(o);}
+      o.items=o.items.concat(keep);attachX(o,s);
+    }else if(s.note||s.code||s.freq){
+      var best=Object.keys(dest).sort(function(a,b){return dest[b]-dest[a];})[0];
+      if(best)attachX(B[best],s);
+      else if(s.note||s.code)others.push({h:s.h||'یادداشت',icon:'🔗',cat:'other',items:[],note:s.note,code:s.code});
+    }
+  });
+  var out=[];
+  CATS.forEach(function(c){
+    var b=B[c.k];
+    b.items.sort(function(x,y){return x._o-y._o;});
+    b.items.forEach(function(x){delete x._o;});
+    if(c.k!=='files'&&(b.items.length||b.note||b.code))out.push(b);
+  });
+  out=out.concat(others);
+  if(B.files.items.length||B.files.note)out.push(B.files);
+  return {open:[],secret:out};
+}
+function shortPath(u){return String(u||'').replace(/^https?:\/\/(www\.)?/,'');}
 function sectionHtml(s){
-  var h='<section><div class="shead"><h2>'+esc(s.h)+'</h2>'+(s.freq?'<span class="freq">'+esc(s.freq)+'</span>':'')+'<span class="srule"></span></div>';
-  if(s.tiles&&s.tiles.length){h+='<div class="tiles">';for(var i=0;i<s.tiles.length;i++){var t=s.tiles[i];h+='<a class="tile" href="'+esc(t.u)+'" target="_blank" rel="noopener"><div class="t">'+esc(t.t)+'</div><div class="d">'+esc(t.d)+'</div><div class="mono">'+esc(t.u.replace(/^https:\/\/[^/]+/,''))+'</div></a>';}h+='</div>';}
-  if(s.items&&s.items.length){h+='<div class="rows">';for(var j=0;j<s.items.length;j++){var it=s.items[j];h+='<div class="row"><div class="t">'+esc(it.t)+'</div><div class="d">'+esc(it.d)+'</div><div class="u"><a class="mono" href="'+esc(it.u)+'" target="_blank" rel="noopener">'+esc(it.u)+'</a><button class="copy" data-copy="'+esc(it.u)+'">کپی</button></div></div>';}h+='</div>';}
+  var items=(s.tiles||[]).concat(s.items||[]);
+  var useTiles=s.cat==='rep'||s.cat==='daily';
+  var h='<section class="cat'+(useTiles||items.length>4?' wide':'')+'" data-sec="1"><div class="shead"><span class="ico c-'+esc(s.cat||'other')+'">'+esc(s.icon||'🔗')+'</span><h2>'+esc(s.h)+'</h2>'
+    +(items.length?'<span class="cnt">'+items.length+'</span>':'')+(s.freq?'<span class="freq">'+esc(s.freq)+'</span>':'')+'<span class="srule"></span></div>';
+  if(s.sd)h+='<p class="sdesc">'+esc(s.sd)+'</p>';
+  if(items.length){
+    if(useTiles){
+      h+='<div class="tiles">';
+      items.forEach(function(t){h+='<div class="tile" data-q="'+esc((t.t+' '+t.d).toLowerCase())+'"><a href="'+esc(t.u)+'" target="_blank" rel="noopener" style="display:contents"><div class="t">'+esc(t.t)+'</div><div class="d">'+esc(t.d)+'</div><div class="go">باز کن ←</div></a><button class="copy" type="button" data-copy="'+esc(t.u)+'" title="کپی نشانی">کپی</button></div>';});
+      h+='</div>';
+    }else{
+      h+='<div class="rows">';
+      items.forEach(function(it){h+='<div class="row" data-q="'+esc((it.t+' '+it.d).toLowerCase())+'"><div class="rb"><div class="t">'+esc(it.t)+'</div>'+(it.d?'<div class="d">'+esc(it.d)+'</div>':'')+'<div class="p">'+esc(shortPath(it.u))+'</div></div><div class="acts"><a class="open" href="'+esc(it.u)+'" target="_blank" rel="noopener">باز کن</a><button class="copy" type="button" data-copy="'+esc(it.u)+'">کپی</button></div></div>';});
+      h+='</div>';
+    }
+  }
   if(s.code)h+='<pre><code>'+esc(s.code)+'</code></pre>';
   if(s.note)h+='<div class="note">'+s.note+'</div>';
   return h+'</section>';
 }
 function rekeyHtml(){
-  return '<section id="rekeybox"><div class="shead"><h2>مهر کردن و رمز</h2><span class="srule"></span></div>'
+  return '<section id="rekeybox" class="cat full"><div class="shead"><span class="ico c-set">🔐</span><h2>مهر کردن و رمز</h2><span class="srule"></span></div>'
     +'<div class="rekey">'
     +'<h3>ماندگار کردن تغییرها</h3>'
     +'<p class="k">اگر لینکی اضافه یا عوض کرده‌اید و رمز را نمی‌خواهید عوض کنید، همین دکمه کافی است.</p>'
@@ -274,7 +404,7 @@ function wireRekey(data){
   }
 }
 function renderGate(err){
-  root.innerHTML=mast()+'<div class="wrap"><div class="gate"><div class="lock">🔒</div><h2>قفل است</h2>'
+  root.innerHTML=mast()+'<div class="wrap"><div class="gate"><div class="lock">🔒</div><h2>پنل قفل است</h2>'
     +'<p>لینک‌های مدیریتی با رمز شما رمزگذاری شده‌اند و بدون رمز اصلاً قابل بازیابی نیستند.</p>'
     +(PENDING?'<div class="note" id="pendingnote" style="margin:14px 0">'+PENDING.items.length+' لینک تازه برای بخش «'+PENDING.h+'» آماده است. رمز را بزنید تا اضافه شوند.</div>':'')
     +'<div class="field"><input id="pw" type="password" placeholder="رمز ورود" autocomplete="current-password"><button class="btn" id="go">باز کن</button></div>'
@@ -283,7 +413,7 @@ function renderGate(err){
   function submit(){
     var v=pw.value; if(!v)return;
     gmsg.className='msg'; gmsg.textContent='در حال باز کردن…'; go.disabled=true;
-    openVault(v,VAULT).then(function(data){ SESSION=v; var d=migrate(data); return mergeExtra(d).then(function(){ renderSections(d); }); },function(){ go.disabled=false; gmsg.className='msg bad'; gmsg.textContent='رمز درست نیست.'; });
+    openVault(v,VAULT).then(function(data){ SESSION=v; var d=migrate(data); return mergeExtra(d).then(function(){ renderSections(organize(d)); }); },function(){ go.disabled=false; gmsg.className='msg bad'; gmsg.textContent='رمز درست نیست.'; });
   }
   go.addEventListener('click',submit);
   pw.addEventListener('keydown',function(e){if(e.key==='Enter')submit();});
@@ -299,14 +429,27 @@ function wireCopies(scope){
   });}
 }
 function paintLinks(data){
-  var body=''; var all=(data.open||[]).concat(data.secret||[]);
-  for(var i=0;i<all.length;i++)body+=sectionHtml(all[i]);
+  var body='', all=(data.open||[]).concat(data.secret||[]), n=0;
+  for(var i=0;i<all.length;i++){body+=sectionHtml(all[i]);n+=((all[i].tiles||[]).length+(all[i].items||[]).length);}
   var box=document.getElementById('links');
-  box.innerHTML=body;
+  box.innerHTML=body+'<div class="empty hidden" id="noresult">لینکی با این عبارت پیدا نشد.</div>';
+  var st=document.getElementById('stats'); if(st)st.textContent=n+' لینک در '+all.length+' بخش';
   wireCopies(box);
+  applyFilter();
+}
+function applyFilter(){
+  var q=document.getElementById('q'); if(!q)return;
+  var v=q.value.trim().toLowerCase(), any=false;
+  var secs=document.querySelectorAll('#links [data-sec]');
+  for(var i=0;i<secs.length;i++){
+    var els=secs[i].querySelectorAll('[data-q]'), shown=0;
+    for(var j=0;j<els.length;j++){var ok=!v||els[j].getAttribute('data-q').indexOf(v)>=0||secs[i].querySelector('h2').textContent.toLowerCase().indexOf(v)>=0;els[j].classList.toggle('hidden',!ok);if(ok)shown++;}
+    var hide=v&&!shown; secs[i].classList.toggle('hidden',!!hide); if(!hide)any=true;
+  }
+  var nr=document.getElementById('noresult'); if(nr)nr.classList.toggle('hidden',!v||any);
 }
 function editHtml(){
-  return '<section><div class="shead"><h2>ویرایش لینک‌ها</h2><span class="srule"></span></div>'
+  return '<section class="cat"><div class="shead"><span class="ico c-fin">✏️</span><h2>ویرایش لینک‌ها</h2><span class="srule"></span></div>'
     +'<div class="rekey">'
     +'<h3>یک تکه از لینک‌ها را با تکهٔ دیگر عوض کنید</h3>'
     +'<p class="k">مثلاً وقتی مسیر یک فرم عوض شد: مسیر قدیمی را در خانهٔ اول و مسیر تازه را در خانهٔ دوم بنویسید. تغییر فقط وقتی ماندگار می‌شود که بعدش در بخش پایین <b>مهر کن</b> را بزنید و فایل را در گیت‌هاب عوض کنید.</p>'
@@ -332,7 +475,7 @@ function wireEdit(){
   });
 }
 function addHtml(){
-  return '<section><div class="shead"><h2>افزودن لینک</h2><span class="srule"></span></div>'
+  return '<section class="cat"><div class="shead"><span class="ico c-daily">➕</span><h2>افزودن لینک</h2><span class="srule"></span></div>'
     +'<div class="rekey">'
     +'<h3>یک لینک تازه به این صفحه اضافه کنید</h3>'
     +'<p class="k">نشانی لینک فقط داخل همین قفل نگه داشته می‌شود و در گیت‌هاب دیده نمی‌شود. بعد از افزودن، پایین صفحه <b>مهر کن</b> را بزنید و فایل را در گیت‌هاب عوض کنید.</p>'
@@ -376,11 +519,21 @@ function wireAdd(){
   });
 }
 function renderSections(data){
-  CURRENT=data;
+  CURRENT=data; UNLOCKED=true;
   var added=mergePending();
   var hasRep=(CURRENT.secret||[]).concat(CURRENT.open||[]).some(function(s){return s.h==='گزارش و داشبورد';});
-  root.innerHTML=mast()+'<div class="wrap">'+(added?'<div class="note" id="newlinks" style="margin-top:22px">'+added+' لینک تازه به بخش‌ها اضافه شد. برای ماندگاری، پایین صفحه <b>«مهر کن با همین رمز فعلی»</b> را بزنید، متن را کپی کنید و جای محتوای فایل در گیت‌هاب بگذارید. <a href="#rekeybox">رفتن به پایین ↓</a></div>':'')+(hasRep?'':'<div class="note" id="norep" style="margin-top:22px">لینک‌های گزارش و داشبورد این‌بار بار نشدند. صفحه را یک بار تازه کنید؛ اگر باز نبودند، به Claude خبر بدهید.</div>')+'<div id="links"></div>'+addHtml()+editHtml()+rekeyHtml()
-    +'<footer>آموزشگاه علمی فر دا — منطقهٔ زمانی تهران، همه مبالغ به تومان · این صفحه قفل است و فقط با رمز شما باز می‌شود</footer></div>';
+  var tidy=ORG.dup+ORG.drop;
+  root.innerHTML=mast()+'<div class="wrap">'
+    +(added?'<div class="note" id="newlinks" style="margin-top:16px">'+added+' لینک تازه به بخش‌ها اضافه شد. برای ماندگاری، پایین صفحه <b>«مهر کن با همین رمز فعلی»</b> را بزنید، متن را کپی کنید و جای محتوای فایل در گیت‌هاب بگذارید. <a href="#rekeybox">رفتن به پایین ↓</a></div>':'')
+    +(hasRep?'':'<div class="note" id="norep" style="margin-top:16px">لینک‌های گزارش و داشبورد این‌بار بار نشدند. صفحه را یک بار تازه کنید؛ اگر باز نبودند، به Claude خبر بدهید.</div>')
+    +(tidy?'<div class="note info" id="tidynote" style="margin-top:16px">پنل مرتب شد'+(ORG.dup?'، '+ORG.dup+' لینک تکراری کنار رفت':'')+(ORG.drop?'، '+ORG.drop+' لینک به صفحه‌ی حذف‌شده برداشته شد':'')+'. پنل هر بار خودش مرتب نشان می‌دهد؛ اگر بخواهید فایل قفل هم تمیز شود، پایین صفحه <b>«مهر کن با همین رمز فعلی»</b> را بزنید. <a href="#rekeybox">رفتن به پایین ↓</a></div>':'')
+    +'<div class="toolbar"><label class="search"><span>🔍</span><input id="q" type="search" placeholder="جستجو در لینک‌ها… (مثلاً حقوق، درآمد، گزارش)" autocomplete="off"></label><span class="stats" id="stats"></span></div>'
+    +'<div class="grid" id="links"></div>'
+    +'<div class="tools-h">ابزارهای پنل</div>'
+    +'<div class="tools">'+addHtml()+editHtml()+rekeyHtml()+'</div>'
+    +'<footer>آموزشگاه علمی فر دا — منطقه‌ی زمانی تهران، همه مبالغ به تومان · این صفحه قفل است و فقط با رمز شما باز می‌شود</footer></div>';
+  document.getElementById('q').addEventListener('input',applyFilter);
+  document.getElementById('lockbtn').addEventListener('click',function(){location.replace(location.pathname);});
   paintLinks(data);
   wireAdd();
   wireEdit();
