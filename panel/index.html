@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>پنل مدیر — آموزشگاه علمی فردا</title>
+<title>پنل مدیر — آموزشگاه علمی فر دا</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
@@ -92,6 +92,21 @@ function migrate(data){
 var REPO_EDIT='https://github.com/Fatemeh1203/Farda-Institute/edit/main/panel/vault.json';
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function unb64(str){var s=atob(str),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b;}
+/* لینک‌های تازه از بخش # نشانی (#add=...). بخش # هرگز به سرور فرستاده نمی‌شود و در مخزن هم نیست. */
+var PENDING=null;
+(function(){try{var m=location.hash.match(/^#add=([A-Za-z0-9_-]+)$/);if(!m)return;var s=m[1].replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var o=JSON.parse(dec.decode(unb64(s)));if(o&&o.h&&o.items&&o.items.length)PENDING=o;}catch(e){PENDING=null;}})();
+function mergePending(){
+  if(!PENDING)return 0;
+  var all=(CURRENT.open||[]).concat(CURRENT.secret||[]), have={}, sec=null;
+  all.forEach(function(s){(s.items||[]).concat(s.tiles||[]).forEach(function(it){have[it.u]=true;}); if(s.h===PENDING.h)sec=s;});
+  if(!sec){CURRENT.secret=CURRENT.secret||[];sec={h:PENDING.h,items:[]};CURRENT.secret.unshift(sec);}
+  sec.items=sec.items||[];
+  var n=0;
+  PENDING.items.forEach(function(it){if(it&&it.t&&/^https:\/\/\S+$/.test(it.u||'')&&!have[it.u]){sec.items.push({t:it.t,d:it.d||'',u:it.u});have[it.u]=true;n++;}});
+  PENDING=null;
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  return n;
+}
 function b64(buf){var b=new Uint8Array(buf),s='';for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s);}
 function keyFrom(pw,salt,use){return crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']).then(function(km){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,[use]);});}
 function openVault(pw,v){return keyFrom(pw,unb64(v.salt),'decrypt').then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(v.iv)},k,unb64(v.ct));}).then(function(p){return JSON.parse(dec.decode(p));});}
@@ -139,7 +154,7 @@ var root=document.getElementById('app');
 function mast(){
   return '<div class="top"><div class="wrap">'
     +'<div class="eyebrow">پنل عملیات — خصوصی</div>'
-    +'<h1>آموزشگاه علمی فردا</h1>'
+    +'<h1>آموزشگاه علمی فر دا</h1>'
     +'<p class="lede">هر کاری که در حسابداری آموزشگاه انجام می‌دهید از یکی از این لینک‌ها شروع می‌شود. این صفحه با رمز شما محافظت می‌شود؛ بدون رمز چیزی دیده نمی‌شود.</p>'
     +'<div class="hint-bar">این صفحه را روی گوشی بوکمارک کنید — فقط با رمز شما باز می‌شود</div>'
     +'</div></div>';
@@ -153,9 +168,12 @@ function sectionHtml(s){
   return h+'</section>';
 }
 function rekeyHtml(){
-  return '<section><div class="shead"><h2>عوض کردن رمز</h2><span class="srule"></span></div>'
+  return '<section id="rekeybox"><div class="shead"><h2>مهر کردن و رمز</h2><span class="srule"></span></div>'
     +'<div class="rekey">'
-    +'<h3>رمز تازه بگذارید</h3>'
+    +'<h3>ماندگار کردن تغییرها</h3>'
+    +'<p class="k">اگر لینکی اضافه یا عوض کرده‌اید و رمز را نمی‌خواهید عوض کنید، همین دکمه کافی است.</p>'
+    +'<button class="btn" id="sealsame" type="button">مهر کن با همین رمز فعلی</button>'
+    +'<h3 style="margin-top:22px">یا رمز تازه بگذارید</h3>'
     +'<p class="k">همه‌چیز همین‌جا در مرورگر خودتان انجام می‌شود. رمز تازه به هیچ سروری فرستاده نمی‌شود. آخرش یک متن کوتاه می‌گیرید که باید جای محتوای فایل <span class="mono">panel/vault.json</span> در مخزن بگذارید.</p>'
     +'<label for="np1">رمز تازه</label><input id="np1" type="password" autocomplete="new-password">'
     +'<div class="meter"><span class="mtrack"><span class="mfill" id="mfill"></span></span>'
@@ -186,6 +204,19 @@ function wireRekey(data){
     if(!st.ok){rmsg.className='msg bad';rmsg.textContent='این رمز ضعیف است ('+st.verdict+' '+st.detail+'). بلندترش کنید.';return;}
     seal.disabled=true; rmsg.className='msg'; rmsg.textContent='در حال مهر کردن…';
     sealVault(a,CURRENT).then(function(v){
+      showBlob(v);
+      seal.disabled=false; np1.value=''; np2.value=''; paint();
+    },function(err){
+      seal.disabled=false; rmsg.className='msg bad';
+      rmsg.textContent='مهر نشد: '+((err&&err.message)||err);
+    });
+  });
+  document.getElementById('sealsame').addEventListener('click',function(){
+    var b=this; if(!SESSION)return;
+    b.disabled=true; rmsg.className='msg'; rmsg.textContent='در حال مهر کردن با همان رمز…';
+    sealVault(SESSION,CURRENT).then(function(v){ showBlob(v); b.disabled=false; },function(err){ b.disabled=false; rmsg.className='msg bad'; rmsg.textContent='مهر نشد: '+((err&&err.message)||err); });
+  });
+  function showBlob(v){
       var txt=JSON.stringify(v);
       rmsg.className='msg good'; rmsg.textContent='مهر شد.';
       rout.innerHTML='<pre><code id="blob"></code></pre>'
@@ -196,7 +227,7 @@ function wireRekey(data){
         +'<li>روی <b>باز کردن فایل در گیت‌هاب</b> بزنید — ویرایشگر همان فایل باز می‌شود.</li>'
         +'<li>هرچه داخلش هست پاک کنید و متن کپی‌شده را بچسبانید.</li>'
         +'<li>پایین صفحه <b>Commit changes</b> را بزنید.</li>'
-        +'<li>چند دقیقه صبر کنید، بعد همین پنل را با رمز تازه باز کنید.</li>'
+        +'<li>چند دقیقه صبر کنید، بعد همین پنل را دوباره باز کنید (اگر رمز را عوض کرده‌اید، با رمز تازه).</li>'
         +'</ol>';
       document.getElementById('blob').textContent=txt;
       document.getElementById('cpblob').addEventListener('click',function(e){
@@ -204,12 +235,7 @@ function wireRekey(data){
         function done(){btn.textContent='کپی شد';btn.setAttribute('data-done','1');}
         try{navigator.clipboard.writeText(txt).then(done,done);}catch(err){done();}
       });
-      seal.disabled=false; np1.value=''; np2.value=''; paint();
-    },function(err){
-      seal.disabled=false; rmsg.className='msg bad';
-      rmsg.textContent='مهر نشد: '+((err&&err.message)||err);
-    });
-  });
+  }
 }
 function renderGate(err){
   root.innerHTML=mast()+'<div class="wrap"><div class="gate"><div class="lock">🔒</div><h2>قفل است</h2>'
@@ -314,8 +340,9 @@ function wireAdd(){
 }
 function renderSections(data){
   CURRENT=data;
-  root.innerHTML=mast()+'<div class="wrap"><div id="links"></div>'+addHtml()+editHtml()+rekeyHtml()
-    +'<footer>آموزشگاه علمی فردا — منطقهٔ زمانی تهران، همه مبالغ به تومان · این صفحه قفل است و فقط با رمز شما باز می‌شود</footer></div>';
+  var added=mergePending();
+  root.innerHTML=mast()+'<div class="wrap">'+(added?'<div class="note" id="newlinks" style="margin-top:22px">'+added+' لینک تازه به بخش‌ها اضافه شد. برای ماندگاری، پایین صفحه <b>«مهر کن با همین رمز فعلی»</b> را بزنید، متن را کپی کنید و جای محتوای فایل در گیت‌هاب بگذارید. <a href="#rekeybox">رفتن به پایین ↓</a></div>':'')+'<div id="links"></div>'+addHtml()+editHtml()+rekeyHtml()
+    +'<footer>آموزشگاه علمی فر دا — منطقهٔ زمانی تهران، همه مبالغ به تومان · این صفحه قفل است و فقط با رمز شما باز می‌شود</footer></div>';
   paintLinks(data);
   wireAdd();
   wireEdit();
