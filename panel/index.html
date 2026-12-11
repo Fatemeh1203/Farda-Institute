@@ -253,18 +253,31 @@ function mast(){
     +'</div></div></div>';
 }
 /* ---- مرتب‌سازی: هر لینک یک بار، در بخش درست ---- */
+/* دسته‌ها. مسیر فرم‌ها در این فایل عمومی نیست: فقط چکیده‌ی کوتاهِ نام فرم (FNV-1a) نگه داشته می‌شود. */
 var CATS=[
-  {k:'rep',h:'گزارش و داشبورد',icon:'📊',d:'گزارش کامل یک بازه و نمای زنده‌ی همین لحظه',tiles:true,m:[/\/form\/dashboard-farda(?:[\/?#]|$)/,/\/form\/gozaresh-farda(?:[\/?#]|$)/]},
-  {k:'daily',h:'ثبت روزانه',icon:'📝',d:'فرم‌هایی که خودتان و همکاران هر روز پر می‌کنید',tiles:true,m:[/\/form\/sabt-farda(?:[\/?#]|$)/,/\/form\/daramad-farda(?:[\/?#]|$)/,/\/form\/hazine-farda(?:[\/?#]|$)/,/\/form\/farda(?:[\/?#]|$)/,/\/webhook\/barnameh-farda(?:[\/?#]|$)/]},
-  {k:'pay',h:'حقوق مدرسین',icon:'💰',d:'بستن حقوق ماه و ثبت واریز',m:[/\/form\/hoghoogh-bastan-/,/\/form\/hoghoogh-variz-/,/\/form\/hoghoogh-/]},
-  {k:'fin',h:'سرمایه و ورود اطلاعات',icon:'🏦',d:'آورده‌ی سرمایه و ورود یکجای اطلاعات از اکسل',m:[/\/form\/sarmaye-/,/\/form\/excel-/]},
-  {k:'set',h:'تنظیمات',icon:'⚙️',d:'تنظیم ربات تلگرام و موارد کلی',m:[/\/form\/tg-set-/]},
-  {k:'files',h:'فایل‌ها و ابزارها',icon:'🗂️',d:'شیت حسابداری، سرور n8n و مخزن',m:[/docs\.google\.com\/spreadsheets/,/docs\.google\.com/,/drive\.google\.com/,/n8n\.aifardainstitute\.ir\/(?:home|workflow|projects|signin)/,/n8n\.aifardainstitute\.ir$/,/github\.com/]}
+  {k:'rep',h:'گزارش و داشبورد',icon:'📊',d:'گزارش کامل یک بازه و نمای زنده‌ی همین لحظه'},
+  {k:'daily',h:'ثبت روزانه',icon:'📝',d:'فرم‌هایی که خودتان و همکاران هر روز پر می‌کنید'},
+  {k:'pay',h:'حقوق مدرسین',icon:'💰',d:'بستن حقوق ماه و ثبت واریز'},
+  {k:'fin',h:'سرمایه و ورود اطلاعات',icon:'🏦',d:'آورده‌ی سرمایه و ورود یکجای اطلاعات از اکسل'},
+  {k:'set',h:'تنظیمات',icon:'⚙️',d:'تنظیم ربات تلگرام و موارد کلی'},
+  {k:'files',h:'فایل‌ها و ابزارها',icon:'🗂️',d:'شیت حسابداری، سرور n8n و مخزن'}
 ];
-var DROP=[/\/form\/panel-farda(?:[\/?#]|$)/];
+var FORMS={"2998b140":["rep",0],"9d4de59b":["rep",1],"4619c7bc":["daily",0],"8343b0a0":["daily",1],"5bde6f11":["daily",2],"8e02718d":["daily",3],"c2cf3630":["daily",4],"7a735278":["pay",0],"e45c8615":["pay",1],"e750a745":["fin",0],"75a64070":["fin",1],"c1489ed1":["set",0],"74b626c2":["drop",0]};
+var FILES=[/docs\.google\.com\/spreadsheets/,/docs\.google\.com/,/drive\.google\.com/,/\/(?:home|workflow|projects|signin)(?:[\/?#]|$)/,/^https:\/\/n8n\.[^\/]+$/,/github\.com/];
 var ORG={dup:0,drop:0};
+function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return ('0000000'+h.toString(16)).slice(-8);}
 function normU(u){return String(u||'').trim().replace(/^http:\/\//i,'https://').replace(/^https:\/\/www\./i,'https://').replace(/\/+(?=$|[?#])/,'').toLowerCase();}
-function catOf(n){for(var i=0;i<CATS.length;i++){for(var j=0;j<CATS[i].m.length;j++){if(CATS[i].m[j].test(n))return {k:CATS[i].k,o:j};}}return null;}
+function formHit(n){
+  var m=n.match(/\/(?:form|webhook)\/([a-z0-9-]+)(?:[\/?#]|$)/); if(!m)return null;
+  var seg=m[1], keys=[seg, seg.replace(/-[a-z0-9]{8,12}$/,'')];
+  for(var i=0;i<keys.length;i++){var x=FORMS[fnv(keys[i])];if(x)return x;}
+  return null;
+}
+function catOf(n){
+  var x=formHit(n); if(x)return x[0]==='drop'?{k:'drop'}:{k:x[0],o:x[1]};
+  for(var j=0;j<FILES.length;j++){if(FILES[j].test(n))return {k:'files',o:j};}
+  return null;
+}
 function attachX(t,s){
   if(s.note&&String(t.note||'').indexOf(s.note)<0)t.note=(t.note?t.note+'<br>':'')+s.note;
   if(s.code&&String(t.code||'').indexOf(s.code)<0)t.code=(t.code?t.code+'\n\n':'')+s.code;
@@ -280,11 +293,11 @@ function organize(d){
     list.forEach(function(it){
       if(!it||!it.u)return;
       var n=normU(it.u);
-      if(DROP.some(function(r){return r.test(n);})){ORG.drop++;return;}
+      var c=catOf(n);
+      if(c&&c.k==='drop'){ORG.drop++;return;}
       if(seen[n]){ORG.dup++;if(!seen[n].d&&it.d)seen[n].d=it.d;return;}
       var item={t:String(it.t||it.u).trim(),d:String(it.d||'').trim(),u:String(it.u).trim()};
       seen[n]=item;
-      var c=catOf(n);
       if(c){item._o=c.o;B[c.k].items.push(item);dest[c.k]=(dest[c.k]||0)+1;}else keep.push(item);
     });
     if(keep.length){
