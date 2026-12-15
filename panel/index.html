@@ -54,6 +54,7 @@ section{margin:0}
 .ico.c-daily{background:linear-gradient(160deg,#6fd3b0,#22a57a)}
 .ico.c-pay{background:linear-gradient(160deg,#ffc977,#e3962a)}
 .ico.c-fin{background:linear-gradient(160deg,#b9a3ff,#7c5ce0)}
+.ico.c-edit{background:linear-gradient(160deg,#ff9f9f,#e05b5b)}
 .ico.c-set{background:linear-gradient(160deg,#a9bcd8,#6f86ad)}
 .ico.c-files{background:linear-gradient(160deg,#8fd3f4,#3a9bd6)}
 .ico.c-other{background:linear-gradient(160deg,#f5a3b5,#d96283)}
@@ -259,10 +260,11 @@ var CATS=[
   {k:'daily',h:'ثبت روزانه',icon:'📝',d:'فرم‌هایی که خودتان و همکاران هر روز پر می‌کنید'},
   {k:'pay',h:'حقوق مدرسین',icon:'💰',d:'بستن حقوق ماه و ثبت واریز'},
   {k:'fin',h:'سرمایه و ورود اطلاعات',icon:'🏦',d:'آورده‌ی سرمایه و ورود یکجای اطلاعات از اکسل'},
+  {k:'edit',h:'ویرایش و حذف ثبت‌ها',icon:'✏️',d:'واریزی برگشت‌خورده یا هزینه‌ی اشتباه را پیدا کنید و حذف یا اصلاح کنید'},
   {k:'set',h:'تنظیمات',icon:'⚙️',d:'تنظیم ربات تلگرام و موارد کلی'},
   {k:'files',h:'فایل‌ها و ابزارها',icon:'🗂️',d:'شیت حسابداری، سرور n8n و مخزن'}
 ];
-var FORMS={"2998b140":["rep",0],"9d4de59b":["rep",1],"4619c7bc":["daily",0],"8343b0a0":["daily",1],"5bde6f11":["daily",2],"8e02718d":["daily",3],"c2cf3630":["daily",4],"7a735278":["pay",0],"e45c8615":["pay",1],"e750a745":["fin",0],"75a64070":["fin",1],"c1489ed1":["set",0],"74b626c2":["drop",0]};
+var FORMS={"2998b140":["rep",0],"9d4de59b":["rep",1],"4619c7bc":["daily",0],"8343b0a0":["daily",1],"5bde6f11":["daily",2],"8e02718d":["daily",3],"c2cf3630":["daily",4],"7a735278":["pay",0],"e45c8615":["pay",1],"e750a745":["fin",0],"75a64070":["fin",1],"c1489ed1":["set",0],"27e240f8":["edit",0],"74b626c2":["drop",0]};
 var FILES=[/docs\.google\.com\/spreadsheets/,/docs\.google\.com/,/drive\.google\.com/,/\/(?:home|workflow|projects|signin)(?:[\/?#]|$)/,/^https:\/\/n8n\.[^\/]+$/,/github\.com/];
 var ORG={dup:0,drop:0};
 function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return ('0000000'+h.toString(16)).slice(-8);}
