@@ -265,9 +265,11 @@ var CATS=[
   {k:'set',h:'تنظیمات',icon:'⚙️',d:'تنظیم ربات تلگرام و موارد کلی'},
   {k:'files',h:'فایل‌ها و ابزارها',icon:'🗂️',d:'شیت حسابداری، سرور n8n و مخزن'}
 ];
-var FORMS={"fd5bf07c":["ok",0],"2998b140":["rep",0],"9d4de59b":["rep",1],"4619c7bc":["daily",0],"8343b0a0":["daily",1],"5bde6f11":["daily",2],"8e02718d":["daily",3],"c2cf3630":["daily",4],"7a735278":["pay",0],"e45c8615":["pay",1],"e750a745":["fin",0],"75a64070":["fin",1],"c1489ed1":["set",0],"27e240f8":["edit",0],"74b626c2":["drop",0]};
+var FORMS={"7c2c5f14":["daily",-1],"fd5bf07c":["ok",0],"2998b140":["rep",0],"9d4de59b":["rep",1],"4619c7bc":["daily",0],"8343b0a0":["daily",1],"5bde6f11":["daily",2],"8e02718d":["daily",3],"c2cf3630":["daily",4],"7a735278":["pay",0],"e45c8615":["pay",1],"e750a745":["fin",0],"75a64070":["fin",1],"c1489ed1":["set",0],"27e240f8":["edit",0],"74b626c2":["drop",0]};
 var FILES=[/docs\.google\.com\/spreadsheets/,/docs\.google\.com/,/drive\.google\.com/,/\/(?:home|workflow|projects|signin)(?:[\/?#]|$)/,/^https:\/\/n8n\.[^\/]+$/,/github\.com/];
 var ORG={dup:0,drop:0};
+/* لینک‌هایی که همیشه در پنل هستند، بیرون از قفل: نشانی‌شان خصوصی نیست (پشت رمز همکاران است، مثل فرم sabt-farda) */
+var BUILTIN=[{h:'ثبت روزانه',items:[{t:'جدول هفتگی کلاس‌ها و حضور و غیاب',d:'برگزار شد، لغو شد یا جبرانی، و حاضر/غایب هر فراگیر، برای کل هفته',u:HOST+'/webhook/hafte-farda'}]}];
 function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return ('0000000'+h.toString(16)).slice(-8);}
 function normU(u){return String(u||'').trim().replace(/^http:\/\//i,'https://').replace(/^https:\/\/www\./i,'https://').replace(/\/+(?=$|[?#])/,'').toLowerCase();}
 function formHit(n){
@@ -287,7 +289,7 @@ function attachX(t,s){
   if(s.freq&&!t.freq)t.freq=s.freq;
 }
 function organize(d){
-  var src=(d.open||[]).concat(d.secret||[]), seen={}, B={}, others=[];
+  var src=(d.open||[]).concat(d.secret||[]).concat(BUILTIN), seen={}, B={}, others=[];
   ORG={dup:0,drop:0};
   CATS.forEach(function(c){B[c.k]={h:c.h,icon:c.icon,sd:c.d,cat:c.k,items:[]};});
   src.forEach(function(s){
